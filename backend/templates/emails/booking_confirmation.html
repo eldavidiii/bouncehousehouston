@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: Arial, sans-serif; color: #333; max-width: 600px; margin: 0 auto; }
+  .header { background: #f97316; color: white; padding: 24px; text-align: center; }
+  .header h1 { margin: 0; font-size: 22px; }
+  .content { padding: 24px; }
+  .booking-box { background: #fef3c7; border-left: 4px solid #f97316; padding: 16px; margin: 16px 0; border-radius: 4px; }
+  .section-title { font-weight: bold; color: #f97316; margin-top: 20px; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+  .price-row { display: flex; justify-content: space-between; padding: 4px 0; }
+  .price-row.total { font-weight: bold; font-size: 18px; border-top: 2px solid #333; margin-top: 8px; padding-top: 8px; }
+  .footer { background: #1f2937; color: #9ca3af; padding: 16px; text-align: center; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>🎉 Bounce House Houston</h1>
+  <p>Your booking is confirmed!</p>
+</div>
+<div class="content">
+  <p>Hi <strong>{{ reservation.customer_first_name }}</strong>,</p>
+  <p>Thank you for booking with Bounce House Houston! Your reservation is confirmed and we can't wait to make your event amazing.</p>
+
+  <div class="booking-box">
+    <strong>Confirmation #: {{ reservation.reservation_number }}</strong><br>
+    📅 Event Date: {{ reservation.event_date }}<br>
+    ⏰ Time: {{ reservation.event_start_time }} – {{ reservation.event_end_time }}
+  </div>
+
+  <div class="section-title">Delivery Address</div>
+  <p>{{ reservation.delivery_address.full_address }}</p>
+
+  <div class="section-title">Items Reserved</div>
+  {% for item in reservation.items.all %}
+  <div class="price-row">
+    <span>{{ item.inflatable.title }} ×{{ item.quantity }}</span>
+    <span>${{ item.line_total }}</span>
+  </div>
+  {% endfor %}
+
+  {% if reservation.addons.all %}
+  <div class="section-title">Add-ons</div>
+  {% for addon in reservation.addons.all %}
+  <div class="price-row">
+    <span>{{ addon.addon.name }}</span>
+    <span>${{ addon.line_total }}</span>
+  </div>
+  {% endfor %}
+  {% endif %}
+
+  <div class="section-title">Pricing Summary</div>
+  <div class="price-row"><span>Subtotal</span><span>${{ reservation.subtotal }}</span></div>
+  <div class="price-row"><span>Delivery Fee</span><span>${{ reservation.delivery_fee }}</span></div>
+  {% if reservation.damage_waiver %}
+  <div class="price-row"><span>Damage Waiver</span><span>${{ reservation.damage_waiver }}</span></div>
+  {% endif %}
+  <div class="price-row"><span>Tax</span><span>${{ reservation.tax_amount }}</span></div>
+  <div class="price-row total"><span>TOTAL</span><span>${{ reservation.total_amount }}</span></div>
+  <div class="price-row" style="color:#16a34a;"><span>✓ Deposit Paid</span><span>${{ reservation.amount_paid }}</span></div>
+  {% if reservation.balance_due %}
+  <div class="price-row"><span><em>Balance Due on Event Day</em></span><span>${{ reservation.balance_due }}</span></div>
+  {% endif %}
+
+  <p style="margin-top:24px;">If you have any questions, please don't hesitate to contact us:</p>
+  <p>📞 {{ business_phone }}<br>✉️ {{ business_email }}</p>
+  <p>Thank you for choosing {{ business_name }}!</p>
+</div>
+<div class="footer">
+  {{ business_name }} | Houston, TX<br>
+  © 2025 Bounce House Houston. All rights reserved.
+</div>
+</body>
+</html>

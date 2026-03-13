@@ -1,0 +1,42 @@
+"""
+Bounce House Houston — Booking Confirmation
+
+Hi {{ reservation.customer_first_name }},
+
+Thank you for your reservation with Bounce House Houston!
+
+BOOKING DETAILS
+===============
+Confirmation Number: {{ reservation.reservation_number }}
+Event Date: {{ reservation.event_date }}
+Event Time: {{ reservation.event_start_time }} – {{ reservation.event_end_time }}
+
+DELIVERY ADDRESS
+================
+{{ reservation.delivery_address.full_address }}
+
+ITEMS RESERVED
+==============
+{% for item in reservation.items.all %}
+- {{ item.inflatable.title }} x{{ item.quantity }} — ${{ item.line_total }}
+{% endfor %}
+
+PRICING SUMMARY
+===============
+Subtotal: ${{ reservation.subtotal }}
+Delivery Fee: ${{ reservation.delivery_fee }}
+{% if reservation.addon_total %}Add-ons: ${{ reservation.addon_total }}{% endif %}
+{% if reservation.damage_waiver %}Damage Waiver: ${{ reservation.damage_waiver }}{% endif %}
+Tax: ${{ reservation.tax_amount }}
+---
+TOTAL: ${{ reservation.total_amount }}
+Deposit Paid: ${{ reservation.amount_paid }}
+Balance Due: ${{ reservation.balance_due }}
+
+The balance is due on the day of your event before setup begins.
+
+Questions? Contact us:
+📞 {{ business_phone }}
+✉️  {{ business_email }}
+
+Thank you for choosing {{ business_name }}!
