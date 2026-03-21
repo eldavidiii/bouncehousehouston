@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String
+  slug        String    @unique
+  description String?
+  image       String?
+  sortOrder   Int       @default(0)
+  active      Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Product {
+  id          String      @id @default(uuid())
+  name        String
+  slug        String      @unique
+  description String?
+  price       Float
+  image       String?
+  categoryId  String
+  category    Category    @relation(fields: [categoryId], references: [id])
+  active      Boolean     @default(true)
+  featured    Boolean     @default(false)
+  stock       Int         @default(100)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  orderItems  OrderItem[]
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  name      String
+  email     String   @unique
+  phone     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  addresses Address[]
+  orders    Order[]
+}
+
+model Address {
+  id           String   @id @default(uuid())
+  customerId   String
+  customer     Customer @relation(fields: [customerId], references: [id])
+  street       String
+  neighborhood String
+  zipCode      String
+  city         String   @default("Ciudad de México")
+  reference    String?
+  createdAt    DateTime @default(now())
+  orders       Order[]
+}
+
+model DeliveryZone {
+  id          String   @id @default(uuid())
+  name        String
+  zipCodes    String   // comma-separated zip codes
+  fee         Float
+  active      Boolean  @default(true)
+  minOrder    Float    @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  orders      Order[]
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  orderNumber    String      @unique
+  customerId     String
+  customer       Customer    @relation(fields: [customerId], references: [id])
+  addressId      String?
+  address        Address?    @relation(fields: [addressId], references: [id])
+  deliveryZoneId String?
+  deliveryZone   DeliveryZone? @relation(fields: [deliveryZoneId], references: [id])
+  status         String      @default("pending") // pending, confirmed, preparing, out_for_delivery, delivered, cancelled
+  subtotal       Float
+  deliveryFee    Float       @default(0)
+  total          Float
+  paymentMethod  String      @default("cash") // cash, transfer
+  deliveryDate   String?
+  deliveryTime   String?
+  isPickup       Boolean     @default(false)
+  notes          String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  items          OrderItem[]
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id])
+  productId String
+  product   Product @relation(fields: [productId], references: [id])
+  quantity  Int
+  price     Float
+  subtotal  Float
+}
+
+model StoreSettings {
+  id              String  @id @default(uuid())
+  storeName       String  @default("Panadería Mamy Lau")
+  phone           String  @default("")
+  email           String  @default("")
+  address         String  @default("")
+  openHours       String  @default("Lunes a Sábado: 7:00 - 20:00")
+  minOrderAmount  Float   @default(100)
+  announcement    String?
+  active          Boolean @default(true)
+}

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #FFF8F0;
+  --color-mustard: #D4A332;
+  --color-mustard-dark: #B8891A;
+  --color-orange-burnt: #CC5500;
+  --color-orange-warm: #E8732A;
+  --color-terracotta: #C1553B;
+  --color-brown-light: #A67B5B;
+  --color-brown: #6B4423;
+  --color-brown-dark: #4A2C17;
+  --color-beige-light: #FFF5E6;
+  --color-beige: #F5E6D3;
+  --color-beige-dark: #E8D5BD;
+
+  --font-display: Georgia, serif;
+  --font-body: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-brown-dark);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+.retro-pattern {
+  background-image: radial-gradient(circle, var(--color-mustard) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.retro-border {
+  border: 3px solid var(--color-mustard);
+  border-radius: 1.5rem;
+}
+
+.btn-primary {
+  background-color: var(--color-terracotta);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background-color: var(--color-brown);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: var(--color-mustard);
+  color: var(--color-brown-dark);
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background-color: var(--color-mustard-dark);
+  color: white;
+}
+
+.card-retro {
+  background: white;
+  border: 2px solid var(--color-beige-dark);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.card-retro:hover {
+  border-color: var(--color-mustard);
+  box-shadow: 0 8px 30px rgba(196, 155, 91, 0.15);
+  transform: translateY(-4px);
+}
